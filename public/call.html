@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Call</title>
+  <style>
+    body { margin:0; background:#000; color:white; font-family:sans-serif; display:flex; height:100vh; }
+    video { width:50%; object-fit:cover; transform: scaleX(-1); }
+    #chat { width:50%; display:flex; flex-direction:column; }
+    #messages { flex:1; padding:10px; overflow:auto; }
+    input { padding:10px; }
+    button { padding:10px; }
+  </style>
+</head>
+<body>
+
+  <video id="local" autoplay muted></video>
+  <video id="remote" autoplay></video>
+
+  <div id="chat">
+    <div id="messages"></div>
+    <input id="msg" placeholder="Type (Win + . for emojis)" />
+    <button onclick="sendMsg()">Send</button>
+  </div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
